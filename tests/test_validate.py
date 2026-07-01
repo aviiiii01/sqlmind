@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-import pytest
+
 from sqlmind.agent.generate import GeneratedQuery
 from sqlmind.agent.validate import SQLValidator
 

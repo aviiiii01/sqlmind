@@ -350,7 +350,7 @@ def _parse_json_from_text(text: str, schema: type) -> dict[str, Any]:
     cleaned = text.strip()
     if cleaned.startswith("```"):
         lines = cleaned.split("\n")
-        lines = [l for l in lines if not l.startswith("```")]
+        lines = [line for line in lines if not line.startswith("```")]
         cleaned = "\n".join(lines).strip()
 
     try:

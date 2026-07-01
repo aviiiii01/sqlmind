@@ -44,7 +44,7 @@ def _parse_sql(sql: str) -> object:
 def _get_ast_node_types(ast: object) -> set[str]:
     """Return the set of AST node type names in the parsed tree."""
     try:
-        from sqlglot import expressions as exp
+        import sqlglot  # noqa: F401 — needed to ensure sqlglot is available
     except ImportError:
         return set()
     if ast is None:
@@ -150,7 +150,6 @@ class RowLimitGuardrail(Guardrail):
 
     def check(self, query: "GeneratedQuery", context: dict[str, Any]) -> GuardrailResult:
         try:
-            import sqlglot
             from sqlglot import expressions as exp
         except ImportError as exc:
             raise ImportError("sqlglot is required.") from exc

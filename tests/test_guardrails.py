@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import pytest
-from unittest.mock import MagicMock
+
 
 from sqlmind.agent.generate import GeneratedQuery
 from sqlmind.guardrails.base import Guardrail, GuardrailChain, GuardrailResult, GuardrailViolation

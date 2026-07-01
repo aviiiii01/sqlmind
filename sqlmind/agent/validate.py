@@ -19,7 +19,6 @@ from typing import TYPE_CHECKING, Optional
 
 if TYPE_CHECKING:
     from sqlmind.agent.generate import GeneratedQuery
-    from sqlmind.config import SQLAgentConfig
 
 logger = logging.getLogger(__name__)
 

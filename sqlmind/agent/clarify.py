@@ -171,8 +171,7 @@ class ClarificationEngine:
 
 # Pydantic schema for structured output
 try:
-    from pydantic import BaseModel, Field
-    from typing import Literal
+    from pydantic import BaseModel
 
     class _ClarifySchema(BaseModel):
         needs_clarification: bool

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import pytest
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock
 
 from sqlmind.llm.providers import (
     LLMMessage,
@@ -63,7 +63,7 @@ class TestMakeProvider:
 class TestLangChainAdapter:
     def test_complete(self):
         try:
-            from langchain_core.language_models import BaseChatModel
+            import langchain_core  # noqa: F401
         except ImportError:
             pytest.skip("langchain-core not installed")
 
