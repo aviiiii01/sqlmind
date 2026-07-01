@@ -1,0 +1,98 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sqlmind"
+version = "0.1.1"
+description = "LangGraph-native NL→SQL agent library with pluggable guardrails and semantic layer"
+readme = "README.md"
+license = "MIT"
+authors = [
+    { name = "sqlmind contributors" }
+]
+keywords = [
+    "langgraph", "sql", "nlp", "agent", "llm", "text-to-sql",
+    "natural-language", "database", "nl2sql", "langchain"
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Database",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "sqlalchemy>=2.0",
+    "sqlglot>=25.0",
+    "pyyaml>=6.0",
+    "pydantic>=2.0",
+    "typing-extensions>=4.9",
+]
+
+[project.urls]
+Homepage = "https://github.com/aviiiii01/sqlmind"
+Repository = "https://github.com/aviiiii01/sqlmind"
+"Bug Tracker" = "https://github.com/aviiiii01/sqlmind/issues"
+Changelog = "https://github.com/aviiiii01/sqlmind/blob/main/CHANGELOG.md"
+Documentation = "https://github.com/aviiiii01/sqlmind#readme"
+
+[project.optional-dependencies]
+# LangGraph / LangChain integration
+langgraph = [
+    "langgraph>=0.2",
+    "langchain-core>=0.3",
+]
+# OpenAI direct adapter
+openai = ["openai>=1.0"]
+# Anthropic direct adapter
+anthropic = ["anthropic>=0.30"]
+# PostgreSQL driver
+postgres = ["psycopg2-binary>=2.9"]
+# MySQL driver
+mysql = ["pymysql>=1.1"]
+# Embedding-based schema index
+index = [
+    "faiss-cpu>=1.8",
+    "sentence-transformers>=3.0",
+    "numpy>=1.26",
+]
+# Everything
+all = [
+    "sqlmind[langgraph,openai,anthropic,postgres,mysql,index]",
+]
+# Dev/test
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "mypy>=1.10",
+    "ruff>=0.5",
+    "build>=1.0",
+    "twine>=5.0",
+    "sqlmind[langgraph,openai,anthropic,postgres,mysql]",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["sqlmind*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

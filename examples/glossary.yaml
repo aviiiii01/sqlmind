@@ -1,0 +1,39 @@
+# Business Glossary for sqlmind
+# --------------------------------
+# Format: term: description (shorthand) or term: {description, example, tags}
+#
+# These definitions are injected into the LLM system prompt for every query,
+# eliminating guessing about business-specific terminology.
+
+amt_cents:
+  description: "Revenue amount in USD cents. Always divide by 100 before displaying to users."
+  example: "SELECT SUM(amt_cents) / 100.0 AS revenue_usd FROM orders"
+  tags: [finance, revenue]
+
+status:
+  description: "User account status code. 1=active, 2=trial, 3=churned, 4=suspended, 5=deleted."
+  tags: [user, lifecycle]
+
+plan_id:
+  description: "Subscription plan identifier. 1=free, 2=starter ($29/mo), 3=pro ($99/mo), 4=enterprise (custom)."
+  tags: [subscription, billing]
+
+arr:
+  description: "Annual Recurring Revenue. Calculated as MRR * 12."
+  tags: [finance, metric]
+
+ltv:
+  description: "Customer Lifetime Value. Expected total revenue from a customer over their lifetime."
+  tags: [finance, metric]
+
+nps:
+  description: "Net Promoter Score. Survey metric from -100 to +100 measuring customer satisfaction."
+  tags: [product, metric]
+
+region:
+  description: "Geographic sales region. Values: 'NA' (North America), 'EMEA', 'APAC', 'LATAM'."
+  tags: [geography, sales]
+
+cohort_month: "The month (YYYY-MM) a user first signed up. Used for cohort retention analysis."
+trial_converted: "Boolean flag. True if a trial user upgraded to a paid plan."
+churned_at: "Timestamp when the user cancelled their subscription. NULL if still active."
